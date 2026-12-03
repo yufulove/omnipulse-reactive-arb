@@ -1,6 +1,7 @@
 # OmniPulse — Sub-Second Cross-Rollup Arbitrage & Autonomous LP Circuit-Breaker on Reactive Omni
 
 > **Submitted to Reactive Omni Buildathon — Track 1: *Every Second Counts***  
+> **Live Demo Video (`2m 14s` 1080p)**: [https://youtu.be/Vv369nyptk0](https://youtu.be/Vv369nyptk0) · **DoraHacks BUIDL**: [https://dorahacks.io/build/53070](https://dorahacks.io/build/53070)  
 > **Architecture**: `Base Sepolia (200ms Denim)` + `Unichain Sepolia (1s)` ⟷ `Reactive Lasna Omni (~1s CometBFT)` ⟷ `Authenticated Multi-Chain Vault Callbacks`  
 > **Fastest Measured End-to-End Loop**: **`955 ms` wall-clock (`4` Base Sepolia 200ms blocks / `1s` timestamp delta)**
 
