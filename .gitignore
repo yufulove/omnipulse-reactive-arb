@@ -1,0 +1,16 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Artifacts
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/dist/
+artifacts/
+cache/
+demo_video/
+logs/
+*.db
