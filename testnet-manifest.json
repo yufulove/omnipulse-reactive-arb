@@ -1,0 +1,148 @@
+{
+  "deployed": true,
+  "generatedAtUtc": "2026-12-03T00:41:56.424Z",
+  "deployer": "0x86B223344C9eEc049fF9205E221aA6EF180bA752",
+  "networks": {
+    "baseSepolia": {
+      "chainId": 84532,
+      "blockCadenceMs": 200,
+      "explorer": "https://sepolia.basescan.org"
+    },
+    "reactiveLasnaOmni": {
+      "chainId": 5318007,
+      "blockCadenceMs": 1000,
+      "explorer": "https://lasna.reactscan.net"
+    },
+    "unichainSepolia": {
+      "chainId": 1301,
+      "blockCadenceMs": 1000,
+      "explorer": "https://sepolia.uniscan.xyz"
+    }
+  },
+  "contracts": {
+    "baseVenue": {
+      "name": "OmniLiquidityVenue (Base Sepolia)",
+      "chainId": 84532,
+      "address": "0xFb76499f2B821a48598Fe12969061AdBD71c616e",
+      "deployTxHash": "0x9d9a277ee50864af594ef634cf813a3025571726848eb10758d1277a7ad5c2c6",
+      "explorerUrl": "https://sepolia.basescan.org/address/0xFb76499f2B821a48598Fe12969061AdBD71c616e"
+    },
+    "baseVault": {
+      "name": "OmniExecutionVault (Base Sepolia)",
+      "chainId": 84532,
+      "address": "0xB835586302d20cAF0ca95087aD51c5816dB9AACc",
+      "deployTxHash": "0xbd53979fc0850a9777c41deabaaa73e434d1ab83eb88a3823408e3cb09877314",
+      "explorerUrl": "https://sepolia.basescan.org/address/0xB835586302d20cAF0ca95087aD51c5816dB9AACc"
+    },
+    "reactor": {
+      "name": "OmniPulseReactor (Reactive Lasna Omni)",
+      "chainId": 5318007,
+      "address": "0xFb76499f2B821a48598Fe12969061AdBD71c616e",
+      "deployTxHash": "0x4bf35dd43e6b2f7f219e16980722ce68c2881ab22494a75a74f2a099614ba482",
+      "subscribeTxHash": "0x6a88a4d59134a291d29ec34e7020d36a388d5430ff63a148a2aee091c39179e2",
+      "explorerUrl": "https://lasna.reactscan.net/address/0xFb76499f2B821a48598Fe12969061AdBD71c616e"
+    },
+    "unichainVenue": {
+      "name": "OmniLiquidityVenue (Unichain Sepolia)",
+      "chainId": 1301,
+      "address": "0xFb76499f2B821a48598Fe12969061AdBD71c616e",
+      "deployTxHash": "0xd009e3729b17179d7bcce65e43ef69bd21cb1056325dfda7c79b9973ec14b482",
+      "explorerUrl": "https://sepolia.uniscan.xyz/address/0xFb76499f2B821a48598Fe12969061AdBD71c616e"
+    },
+    "unichainVault": {
+      "name": "OmniExecutionVault (Unichain Sepolia)",
+      "chainId": 1301,
+      "address": "0xB835586302d20cAF0ca95087aD51c5816dB9AACc",
+      "deployTxHash": "0xb22a06c7455b13b63d3fc4bc3dea01f886457dee0103bc90d811bb9485497586",
+      "explorerUrl": "https://sepolia.uniscan.xyz/address/0xB835586302d20cAF0ca95087aD51c5816dB9AACc"
+    }
+  },
+  "loops": [
+    {
+      "loopId": 1,
+      "scenario": "Base Sepolia 200ms Whale Buy Dislocation (+118 bps Cross-Rollup Arbitrage)",
+      "originChain": "Base Sepolia (84532)",
+      "originTxHash": "0x377f9b7f428dc78bab2f08388b3e5517b92254d1cc2e7ced9f69900a4ad6299f",
+      "originBlockNumber": 66683087,
+      "originConfirmMs": 2417,
+      "reactiveTxHash": "0x55f1ff8c2a218fa27649be3100a5a07b71ab0cd7f6ddb06605cbc539e7b40528",
+      "reactiveBlockNumber": 9814947,
+      "baseCallback": {
+        "settled": true,
+        "elapsedWallMs": 1522,
+        "callbackTxHash": "0xef103c1c3d46b647a941d1529eff6fcaab3c98151f81fa37301706c67bd57483",
+        "callbackBlockNumber": 66683094,
+        "onChainLatencySec": 1,
+        "spreadBps": 117,
+        "actionType": 1,
+        "originPriceUsd": 3693,
+        "postPriceUsd": 3678.30485437
+      },
+      "unichainCallback": {
+        "settled": true,
+        "elapsedWallMs": 4300,
+        "callbackTxHash": "0x6283f0b94b7ff2e5b7e9cacb5fb28dd72422628ccfef7ea5e78febdc2228b035",
+        "callbackBlockNumber": 69406061,
+        "onChainLatencySec": 3,
+        "spreadBps": 117,
+        "actionType": 1,
+        "originPriceUsd": 3650,
+        "postPriceUsd": 3650.08746306
+      }
+    },
+    {
+      "loopId": 2,
+      "scenario": "Unichain Sepolia 1s Liquidity Sell Shock (Reverse Cross-Rollup Arbitrage)",
+      "originChain": "Unichain Sepolia (1301)",
+      "originTxHash": "0xf2712dfca2fc7d04bd2fe361f3b0ea3df4cbc77e586449edd7432d4b77dacc05",
+      "originBlockNumber": 69406071,
+      "originConfirmMs": 2205,
+      "reactiveTxHash": "0xf58188d69da5f0d2bd81f89757fa6c888a7e19d21148b4784ba70938459438a1",
+      "reactiveBlockNumber": 9814958,
+      "baseCallback": {
+        "settled": true,
+        "elapsedWallMs": 2135,
+        "callbackTxHash": "0xfece53bf09a25140a51b39f969a905921929316fb89b0786b7d193b77da9e792",
+        "callbackBlockNumber": 66683156,
+        "onChainLatencySec": 1,
+        "spreadBps": 243,
+        "actionType": 1,
+        "originPriceUsd": 3693,
+        "postPriceUsd": 3660.81481997
+      },
+      "unichainCallback": {
+        "settled": true,
+        "elapsedWallMs": 4319,
+        "callbackTxHash": "0xe9583194895f1e1711a0edc8ad789a2428d7deee0152799627403e9e9b785a75",
+        "callbackBlockNumber": 69406073,
+        "onChainLatencySec": 2,
+        "spreadBps": 243,
+        "actionType": 1,
+        "originPriceUsd": 3605.08746306,
+        "postPriceUsd": 3646.1713417
+      }
+    },
+    {
+      "loopId": 3,
+      "scenario": "Base Sepolia Flash-Crash ($3,415 <= $3,450 Band) => Autonomous LP Stop-Loss Hedge",
+      "originChain": "Base Sepolia (84532)",
+      "originTxHash": "0x982bf987da7526ef103ead02be99c4e728c65a172ff3e36e38c3d9db21368200",
+      "originBlockNumber": 66683207,
+      "originConfirmMs": 2460,
+      "reactiveTxHash": "0x6a6d2ef1700d0db5f4c63c390fd0a9d86da4665eb52dd730c60546ece6f811a3",
+      "reactiveBlockNumber": 9814968,
+      "baseCallback": {
+        "settled": true,
+        "elapsedWallMs": 955,
+        "callbackTxHash": "0x840b7a325e4fe0bc4403e9ff325a21ac27ba20b190d3b369f36f37f221f0e37f",
+        "callbackBlockNumber": 66683211,
+        "onChainLatencySec": 1,
+        "spreadBps": 101,
+        "actionType": 2,
+        "originPriceUsd": 3415,
+        "postPriceUsd": 3450
+      },
+      "lpProtectionStatusAfter": 1
+    }
+  ]
+}
