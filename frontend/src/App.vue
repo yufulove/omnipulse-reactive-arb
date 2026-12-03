@@ -72,6 +72,7 @@ import { computed, onMounted, ref } from "vue";
 import ChainStatusHeader from "./components/ChainStatusHeader.vue";
 import LoopWaterfallPanel from "./components/LoopWaterfallPanel.vue";
 import LvrQuantLabPanel from "./components/LvrQuantLabPanel.vue";
+import { computeStandaloneLvrBenchmark, fetchStandaloneTelemetry } from "./standaloneRpc";
 import type { LvrBenchmarkResponse, TelemetryResponse } from "./types";
 
 const telemetry = ref<TelemetryResponse | null>(null);
@@ -88,22 +89,36 @@ const fastestLoopMs = computed<number>(() => {
 });
 
 async function loadTelemetry(): Promise<void> {
-  const res = await fetch("/api/telemetry");
-  if (res.ok) {
-    telemetry.value = (await res.json()) as TelemetryResponse;
+  try {
+    const res = await fetch("./api/telemetry");
+    const ct = res.headers.get("content-type") || "";
+    if (res.ok && ct.includes("application/json")) {
+      telemetry.value = (await res.json()) as TelemetryResponse;
+      return;
+    }
+  } catch {
+    // Fallback to direct browser multi-chain JSON-RPC when hosted on GitHub Pages
   }
+  telemetry.value = await fetchStandaloneTelemetry();
 }
 
-async function loadBenchmark(liquidityUsd = 2800000, spreadBps = 115, omniMs = 2400): Promise<void> {
-  const qs = new URLSearchParams({
-    liquidity_usd: String(liquidityUsd),
-    initial_spread_bps: String(spreadBps),
-    measured_omni_loop_ms: String(omniMs),
-  });
-  const res = await fetch(`/api/quant/lvr-benchmark?${qs.toString()}`);
-  if (res.ok) {
-    benchmark.value = (await res.json()) as LvrBenchmarkResponse;
+async function loadBenchmark(liquidityUsd = 2800000, spreadBps = 115, omniMs = 955): Promise<void> {
+  try {
+    const qs = new URLSearchParams({
+      liquidity_usd: String(liquidityUsd),
+      initial_spread_bps: String(spreadBps),
+      measured_omni_loop_ms: String(omniMs),
+    });
+    const res = await fetch(`./api/quant/lvr-benchmark?${qs.toString()}`);
+    const ct = res.headers.get("content-type") || "";
+    if (res.ok && ct.includes("application/json")) {
+      benchmark.value = (await res.json()) as LvrBenchmarkResponse;
+      return;
+    }
+  } catch {
+    // Fallback to exact TypeScript continuous-time LVR engine on static hosting
   }
+  benchmark.value = computeStandaloneLvrBenchmark(liquidityUsd, spreadBps, omniMs);
 }
 
 async function handleRecalculate(params: { liquidityUsd: number; spreadBps: number; omniMs: number }): Promise<void> {
